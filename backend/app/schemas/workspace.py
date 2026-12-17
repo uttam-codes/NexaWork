@@ -4,6 +4,7 @@ class WorkspaceCreate(BaseModel):
     workspace_name: str
     owner_name: str
     owner_email: EmailStr
+    password: str
     company_name: str
     company_size: str | None = None
     industry: str | None = None

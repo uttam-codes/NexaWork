@@ -3,6 +3,8 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db, make_tenant_identity, create_tenant_database, create_tenant_tables, delete_tenant_database
 from app.schemas.workspace import WorkspaceCreate, WorkspaceUpdate
 from app.models.master_workspace import Master_workspace
+from app.models.user import User
+from app.core.security import hash_password
 
 
 router = APIRouter(tags=["Workspace Management"])
@@ -72,6 +74,14 @@ def create_workspace(data: WorkspaceCreate, db: Session = Depends(get_db)):
     )
 
     db.add(new_workspace)
+    db.flush()
+    owner_user = User(
+        owner_name=data.owner_name,
+        email=data.owner_email,
+        password_hash=hash_password(data.password),
+        workspace_id=new_workspace.id,
+        )
+    db.add(owner_user)
     db.commit()
     db.refresh(new_workspace)
 
