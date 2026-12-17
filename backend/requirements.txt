@@ -1,0 +1,20 @@
+
+# FastAPI Framework
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# Environment Configuration
+python-dotenv
+pydantic-settings
+
+# Authentication & Security
+PyJWT
+pwdlib[argon2]
+
+# Email Validation
+email-validator
