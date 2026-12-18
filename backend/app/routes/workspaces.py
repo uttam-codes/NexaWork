@@ -39,36 +39,6 @@ def get_my_workspace(
         "industry": workspace.industry,
     }
 
-#---------------Get Current User Workspace------------------
-@router.get("/my-workspace")
-def get_my_workspace(
-    db: Session = Depends(get_db),
-    user_id: int = Depends(get_current_user_id),
-):
-    user = db.query(User).filter(User.id == user_id).first()
-
-    if user is None:
-        raise HTTPException(status_code=401, detail="User not found")
-
-    workspace = (
-        db.query(Master_workspace)
-        .filter(Master_workspace.id == user.workspace_id)
-        .first()
-    )
-
-    if workspace is None:
-        raise HTTPException(status_code=404, detail="Workspace not found")
-
-    return {
-        "id": workspace.id,
-        "workspace_name": workspace.workspace_name,
-        "owner_name": workspace.owner_name,
-        "owner_email": workspace.owner_email,
-        "company_name": workspace.company_name,
-        "company_size": workspace.company_size,
-        "industry": workspace.industry,
-    }
-
 #---------------Get Single Workspace------------------
 @router.get("/workspaces/{workspace_id}")
 def get_workspace(workspace_id: int, db: Session = Depends(get_db), user_id: int = Depends(get_current_user_id)):

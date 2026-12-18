@@ -71,4 +71,8 @@ def delete_tenant_database(database_name: str):
     ) as connection:
         safe_name = connection.dialect.identifier_preparer.quote(database_name)
         connection.execute(text(f"DROP DATABASE IF EXISTS {safe_name} WITH (FORCE)"))
-    
+
+#------------Fetch User Database---------------
+def get_tenant_engine(database_name: str):
+    tenant_url = make_url(database_url).set(database=database_name)
+    return create_engine(tenant_url)
