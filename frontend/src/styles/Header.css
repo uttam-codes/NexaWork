@@ -1,0 +1,89 @@
+.app-header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 0 28px;
+  border-bottom: 1px solid #f0e3d8;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(14px);
+}
+
+.app-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #211b17;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #f36b2b;
+  transform: rotate(45deg);
+}
+
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.app-header-workspace {
+  max-width: 260px;
+  overflow: hidden;
+  color: #675b53;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header-logout {
+  min-height: 38px;
+  padding: 0 15px;
+  border: 1px solid #e5d8ce;
+  border-radius: 9px;
+  background: #fff;
+  color: #342a24;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-header-logout:hover {
+  border-color: #f36b2b;
+  color: #d94f16;
+}
+
+@media (max-width: 560px) {
+  .app-header {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .app-header-right {
+    gap: 9px;
+  }
+
+  .app-header-workspace {
+    max-width: 120px;
+    font-size: 12px;
+  }
+
+  .app-header-logout {
+    min-height: 35px;
+    padding: 0 11px;
+  }
+}
